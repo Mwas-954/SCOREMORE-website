@@ -1,0 +1,19 @@
+# Node
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Env
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+
+# OneDrive cache
+~$*
