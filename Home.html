@@ -1,11 +1,618 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SCOREMORE COMPREHENSIVE SCHOOL</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scoremore Comprehensive School</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0B1F3A;
+    --navy-mid: #152E52;
+    --gold: #C8960C;
+    --gold-light: #F0B429;
+    --gold-pale: #FEF3C7;
+    --cream: #FAFAF7;
+    --white: #FFFFFF;
+    --gray-text: #4B5563;
+    --gray-light: #F3F4F6;
+    --radius: 12px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(11, 31, 58, 0.97);
+    backdrop-filter: blur(8px);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+    border-bottom: 1px solid rgba(200, 150, 12, 0.25);
+  }
+  .nav-brand { display: flex; align-items: center; gap: 12px; }
+  .logo-circle {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 900; color: var(--navy);
+    flex-shrink: 0;
+  }
+  .nav-name {
+    font-family: 'Playfair Display', serif;
+    color: var(--white); font-size: 15px; font-weight: 700; line-height: 1.2;
+  }
+  .nav-name span {
+    display: block; font-family: 'Inter', sans-serif; font-size: 10px;
+    font-weight: 400; color: var(--gold-light);
+    letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.8); text-decoration: none;
+    font-size: 14px; font-weight: 500; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta {
+    background: var(--gold); color: var(--navy) !important;
+    padding: 8px 18px; border-radius: 6px; font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* TICKER */
+  .ticker-bar { background: var(--gold); padding: 10px 0; overflow: hidden; white-space: nowrap; }
+  .ticker-track { display: inline-block; animation: ticker 28s linear infinite; }
+  .ticker-track span { font-size: 13px; font-weight: 600; color: var(--navy); padding: 0 3rem; }
+  .ticker-track span::before { content: '★'; margin-right: 10px; color: var(--navy-mid); }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background:
+      linear-gradient(180deg, rgba(11,31,58,0.88) 0%, rgba(11,31,58,0.75) 60%, rgba(11,31,58,0.92) 100%),
+      url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1600&q=80') center/cover no-repeat;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 100px 2rem 4rem; position: relative;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(200,150,12,0.15); border: 1px solid rgba(200,150,12,0.4);
+    color: var(--gold-light); font-size: 12px; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 6px 18px; border-radius: 100px; margin-bottom: 2rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 900;
+    color: var(--white); line-height: 1.1; max-width: 760px; margin-bottom: 1.5rem;
+  }
+  .hero h1 em { font-style: normal; color: var(--gold-light); }
+  .hero p { font-size: 1.15rem; color: rgba(255,255,255,0.8); max-width: 540px; margin-bottom: 2.5rem; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  .btn-primary {
+    background: var(--gold); color: var(--navy); padding: 14px 30px;
+    border-radius: 8px; font-size: 15px; font-weight: 600;
+    text-decoration: none; transition: background 0.2s, transform 0.15s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline {
+    border: 2px solid rgba(255,255,255,0.5); color: var(--white);
+    padding: 12px 28px; border-radius: 8px; font-size: 15px; font-weight: 500;
+    text-decoration: none; transition: border-color 0.2s, background 0.2s; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+  .hero-stats {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(11,31,58,0.95); border-top: 1px solid rgba(200,150,12,0.2);
+    display: flex; justify-content: center; flex-wrap: wrap;
+  }
+  .stat-item { padding: 1.5rem 3rem; text-align: center; border-right: 1px solid rgba(255,255,255,0.08); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold-light); display: block; }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.6); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* LAYOUT */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 3.5vw, 2.8rem); font-weight: 700;
+    color: var(--navy); line-height: 1.2; margin-bottom: 1.25rem;
+  }
+  .section-desc { color: var(--gray-text); font-size: 1.05rem; max-width: 540px; margin-bottom: 3rem; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-image-stack { position: relative; height: 420px; }
+  .about-img-main {
+    width: 80%; height: 340px; border-radius: 16px; position: absolute; top: 0; left: 0;
+    background: var(--navy-mid); display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .about-img-accent {
+    width: 55%; height: 200px; border-radius: 12px; position: absolute; bottom: 0; right: 0;
+    background: var(--gold); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; padding: 1.5rem;
+  }
+  .about-img-accent .big-num {
+    font-family: 'Playfair Display', serif; font-size: 3.5rem;
+    font-weight: 900; color: var(--navy); line-height: 1;
+  }
+  .about-img-accent p { font-size: 13px; font-weight: 600; color: var(--navy); margin-top: 4px; }
+  .values-list { list-style: none; margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .values-list li { display: flex; align-items: flex-start; gap: 12px; }
+  .check-icon {
+    width: 22px; height: 22px; border-radius: 50%; background: var(--gold-pale);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+  .check-icon::after { content: '✓'; color: var(--gold); font-size: 12px; font-weight: 700; }
+  .values-list li p { color: var(--gray-text); font-size: 15px; }
+  .values-list li strong { color: var(--navy); }
+
+  /* PROGRAMMES */
+  .bg-navy { background: var(--navy); }
+  .bg-navy .section-eyebrow { color: var(--gold-light); }
+  .bg-navy .section-title { color: var(--white); }
+  .bg-navy .section-desc { color: rgba(255,255,255,0.65); }
+  .programmes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+  .prog-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 2rem 1.75rem;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  }
+  .prog-card:hover {
+    background: rgba(200,150,12,0.1); border-color: rgba(200,150,12,0.4); transform: translateY(-3px);
+  }
+  .prog-icon {
+    width: 52px; height: 52px; border-radius: 12px;
+    background: rgba(200,150,12,0.15); display: flex; align-items: center;
+    justify-content: center; font-size: 24px; margin-bottom: 1.25rem;
+  }
+  .prog-card h3 { color: var(--white); font-size: 17px; font-weight: 600; margin-bottom: 0.6rem; }
+  .prog-card p { color: rgba(255,255,255,0.6); font-size: 14px; line-height: 1.65; }
+  .prog-levels { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1rem; }
+  .prog-levels span {
+    background: rgba(200,150,12,0.15); color: var(--gold-light);
+    font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 100px;
+  }
+
+  /* FACILITIES */
+  .facilities-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .facility-card { border-radius: 14px; overflow: hidden; position: relative; aspect-ratio: 4/3; }
+  .facility-card:first-child { grid-column: span 2; aspect-ratio: auto; }
+  .facility-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(11,31,58,0.85) 0%, rgba(11,31,58,0.2) 60%);
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem;
+  }
+  .facility-overlay h3 { color: var(--white); font-size: 17px; font-weight: 600; }
+  .facility-overlay p { color: rgba(255,255,255,0.7); font-size: 13px; margin-top: 4px; }
+  .fac-emoji { font-size: 2.5rem; display: block; margin-bottom: 8px; }
+
+  /* TESTIMONIALS */
+  .bg-gold-pale { background: var(--gold-pale); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+  .testi-card {
+    background: var(--white); border-radius: 14px; padding: 2rem;
+    border: 1px solid rgba(200,150,12,0.15);
+  }
+  .testi-quote {
+    font-size: 48px; line-height: 1; color: var(--gold-light);
+    font-family: 'Playfair Display', serif; font-weight: 900; margin-bottom: 0.5rem;
+  }
+  .testi-card p { color: var(--gray-text); font-size: 15px; font-style: italic; margin-bottom: 1.5rem; line-height: 1.7; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 40px; height: 40px; border-radius: 50%; background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white); font-weight: 600; font-size: 14px; flex-shrink: 0;
+  }
+  .testi-info strong { display: block; color: var(--navy); font-size: 14px; font-weight: 600; }
+  .testi-info span { font-size: 12px; color: var(--gray-text); }
+
+  /* CTA BANNER */
+  .cta-banner {
+    background: var(--navy); padding: 5rem 2rem; text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-banner::before {
+    content: ''; position: absolute; width: 400px; height: 400px; border-radius: 50%;
+    background: rgba(200,150,12,0.08); top: -100px; right: -100px;
+  }
+  .cta-banner::after {
+    content: ''; position: absolute; width: 300px; height: 300px; border-radius: 50%;
+    background: rgba(200,150,12,0.06); bottom: -80px; left: -80px;
+  }
+  .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start; }
+  .contact-items { display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: 2rem; }
+  .contact-item { display: flex; align-items: flex-start; gap: 12px; }
+  .contact-icon {
+    width: 36px; height: 36px; border-radius: 8px; background: var(--gold-pale);
+    display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
+  }
+  .contact-item strong { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 2px; }
+  .contact-item p { font-size: 14px; color: var(--gray-text); }
+  .contact-form { background: var(--white); border-radius: 16px; padding: 2.5rem; border: 1px solid rgba(0,0,0,0.07); }
+  .contact-form h3 {
+    font-family: 'Playfair Display', serif; font-size: 1.4rem;
+    font-weight: 700; color: var(--navy); margin-bottom: 1.75rem;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1.25rem; }
+  .form-group label { font-size: 13px; font-weight: 500; color: var(--navy); }
+  .form-group input, .form-group select, .form-group textarea {
+    border: 1.5px solid #E5E7EB; border-radius: 8px; padding: 10px 14px;
+    font-size: 14px; font-family: 'Inter', sans-serif; color: var(--navy);
+    outline: none; background: var(--cream); transition: border-color 0.2s;
+    width: 100%; resize: vertical;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold); background: var(--white);
+  }
+  .form-submit {
+    width: 100%; background: var(--navy); color: var(--white); padding: 14px; border: none;
+    border-radius: 8px; font-size: 15px; font-weight: 600; font-family: 'Inter', sans-serif;
+    cursor: pointer; transition: background 0.2s; margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: var(--navy-mid); }
+
+  /* FOOTER */
+  footer { background: #07142B; padding: 4rem 2rem 2rem; color: rgba(255,255,255,0.7); }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem; max-width: 1100px; margin: 0 auto 3rem;
+  }
+  .footer-brand p { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.55); max-width: 260px; }
+  .footer-col h4 { color: var(--white); font-size: 14px; font-weight: 600; margin-bottom: 1rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col ul li a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    max-width: 1100px; margin: 0 auto; padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; color: rgba(255,255,255,0.35); flex-wrap: wrap; gap: 0.5rem;
+  }
+  .footer-motto { color: var(--gold-light); font-style: italic; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    .about-grid, .contact-grid, .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .facilities-grid { grid-template-columns: 1fr; }
+    .facility-card:first-child { grid-column: auto; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 2.2rem; }
+    .stat-item { padding: 1rem 1.5rem; }
+  }
+</style>
 </head>
 <body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-brand">
+    <div class="logo-circle">SC</div>
+    <div class="nav-name">
+      Scoremore Comprehensive School
+      <span>Excellence in Education</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programmes">Programmes</a></li>
+    <li><a href="#facilities">Facilities</a></li>
+    <li><a href="#testimonials">Alumni</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Enrol Now</a></li>
+  </ul>
+</nav>
+
+<!-- ANNOUNCEMENTS TICKER -->
+<div class="ticker-bar" style="margin-top: 68px;">
+  <div class="ticker-track">
+    <span>Admissions 2025 Open — Apply Before 31 January</span>
+    <span>Term 2 Opens 10 February 2025</span>
+    <span>KCSE 2024: 94% of candidates scored C+ and Above</span>
+    <span>Annual Science Fair — 22 March 2025</span>
+    <span>Sports Day — 5 April 2025</span>
+    <span>Admissions 2025 Open — Apply Before 31 January</span>
+    <span>Term 2 Opens 10 February 2025</span>
+    <span>KCSE 2024: 94% of candidates scored C+ and Above</span>
+    <span>Annual Science Fair — 22 March 2025</span>
+    <span>Sports Day — 5 April 2025</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Est. 2001 · Nairobi, Kenya</div>
+  <h1>Where Every Student is Built to <em>Score More</em></h1>
+  <p>A premier institution shaping academic excellence, character, and lifelong achievement from primary through secondary level.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Apply for Admission</a>
+    <a href="#about" class="btn-outline">Learn More</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><span class="stat-num">2,400+</span><span class="stat-label">Students Enrolled</span></div>
+    <div class="stat-item"><span class="stat-num">180</span><span class="stat-label">Qualified Teachers</span></div>
+    <div class="stat-item"><span class="stat-num">94%</span><span class="stat-label">KCSE Pass Rate</span></div>
+    <div class="stat-item"><span class="stat-num">23</span><span class="stat-label">Years of Excellence</span></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background: var(--cream);">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-stack">
+        <div class="about-img-main" style="background: linear-gradient(135deg,#1a3a6b 0%,#0B1F3A 100%);">
+          <div style="text-align:center; padding:2rem;">
+            <div style="font-size:5rem; margin-bottom:1rem;">🏫</div>
+            <p style="color:rgba(255,255,255,0.7); font-size:15px;">Scoremore Comprehensive School</p>
+          </div>
+        </div>
+        <div class="about-img-accent">
+          <span class="big-num">A</span>
+          <p>Kenya National<br>Examination Grade</p>
+        </div>
+      </div>
+      <div>
+        <p class="section-eyebrow">About Our School</p>
+        <h2 class="section-title">Nurturing Minds, Building Futures</h2>
+        <p style="color:var(--gray-text); margin-bottom:1.5rem;">Founded in 2001, Scoremore Comprehensive School has grown into one of Kenya's most respected institutions. We combine rigorous academics with character development, sports, arts, and technology.</p>
+        <p style="color:var(--gray-text);">Our committed faculty, modern facilities, and learner-centred approach ensure every child reaches their potential — academically, socially, and morally.</p>
+        <ul class="values-list">
+          <li><div class="check-icon"></div><p><strong>Academic Excellence</strong> — Consistent top performance in KCPE and KCSE national exams.</p></li>
+          <li><div class="check-icon"></div><p><strong>Holistic Development</strong> — Sports, arts, clubs, and leadership programmes.</p></li>
+          <li><div class="check-icon"></div><p><strong>Strong Values</strong> — Discipline, integrity, and respect form our school culture.</p></li>
+          <li><div class="check-icon"></div><p><strong>Modern Learning</strong> — Digital classrooms, science labs, and a fully stocked library.</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMMES -->
+<section id="programmes" class="bg-navy">
+  <div class="container">
+    <p class="section-eyebrow">Academic Programmes</p>
+    <h2 class="section-title">From Foundation to Form Four</h2>
+    <p class="section-desc">We offer a complete CBC and KCSE curriculum, supporting learners at every stage of their education journey.</p>
+    <div class="programmes-grid">
+      <div class="prog-card">
+        <div class="prog-icon">🌱</div>
+        <h3>Pre-Primary (PP1 & PP2)</h3>
+        <p>Play-based learning that sparks curiosity, social skills, and early literacy and numeracy.</p>
+        <div class="prog-levels"><span>Ages 4–6</span><span>CBC</span></div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">📚</div>
+        <h3>Lower Primary (Grades 1–3)</h3>
+        <p>Foundational literacy, numeracy, environmental activities, and creative arts (CBC).</p>
+        <div class="prog-levels"><span>Ages 6–9</span><span>CBC</span></div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">🔬</div>
+        <h3>Upper Primary (Grades 4–6)</h3>
+        <p>Science & Technology, Social Studies, and Agriculture with practical components.</p>
+        <div class="prog-levels"><span>Ages 9–12</span><span>CBC</span></div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">🧮</div>
+        <h3>Junior Secondary (Grades 7–9)</h3>
+        <p>Pre-vocational and academic tracks helping learners discover their passions.</p>
+        <div class="prog-levels"><span>Ages 12–15</span><span>CBC</span></div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">🎓</div>
+        <h3>Senior Secondary (Forms 1–4)</h3>
+        <p>KCSE preparation with Sciences, Arts, and Technical pathways plus university guidance.</p>
+        <div class="prog-levels"><span>Ages 15–18</span><span>KCSE</span></div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">🏆</div>
+        <h3>Co-Curricular Activities</h3>
+        <p>Football, athletics, debate, science club, choir, scouts, drama, coding club, and more.</p>
+        <div class="prog-levels"><span>All Levels</span><span>Year-Round</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section id="facilities" style="background: var(--white);">
+  <div class="container">
+    <p class="section-eyebrow">Our Facilities</p>
+    <h2 class="section-title">A Campus Built for Learning</h2>
+    <p class="section-desc">State-of-the-art infrastructure that creates the right environment for study, creativity, and physical growth.</p>
+    <div class="facilities-grid">
+      <div class="facility-card" style="background:linear-gradient(135deg,#1a4a7a 0%,#0B1F3A 100%);">
+        <div class="facility-overlay"><span class="fac-emoji">💻</span><h3>Digital Learning Centre</h3><p>120-seat computer lab with high-speed internet and coding curriculum</p></div>
+      </div>
+      <div class="facility-card" style="background:linear-gradient(135deg,#1d4036 0%,#0a2018 100%);">
+        <div class="facility-overlay"><span class="fac-emoji">⚗️</span><h3>Science Laboratories</h3><p>Physics, Chemistry, and Biology labs with modern equipment</p></div>
+      </div>
+      <div class="facility-card" style="background:linear-gradient(135deg,#3a1f0a 0%,#1a0e05 100%);">
+        <div class="facility-overlay"><span class="fac-emoji">📖</span><h3>Library & Resource Centre</h3><p>Over 15,000 titles plus digital databases for research</p></div>
+      </div>
+      <div class="facility-card" style="background:linear-gradient(135deg,#0a2040 0%,#050f1f 100%);">
+        <div class="facility-overlay"><span class="fac-emoji">⚽</span><h3>Sports Complex</h3><p>Full-size football pitch, basketball courts, and athletics track</p></div>
+      </div>
+      <div class="facility-card" style="background:linear-gradient(135deg,#2a1040 0%,#120820 100%);">
+        <div class="facility-overlay"><span class="fac-emoji">🍽️</span><h3>Dining Hall</h3><p>Hygienic, spacious cafeteria serving balanced meals daily</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="bg-gold-pale">
+  <div class="container">
+    <p class="section-eyebrow">What Parents & Alumni Say</p>
+    <h2 class="section-title">Stories of Success</h2>
+    <p class="section-desc">Hear from families and graduates who have experienced the Scoremore difference firsthand.</p>
+    <div class="testimonials-grid">
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p>My daughter joined Scoremore in Grade 4 and the transformation has been remarkable. The teachers genuinely care about each child's progress.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">NW</div>
+          <div class="testi-info"><strong>Naomi Wambua</strong><span>Parent, Grade 7</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p>I scored an A plain in KCSE after four years at Scoremore. The discipline and mentors here gave me everything to get into University of Nairobi.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">BM</div>
+          <div class="testi-info"><strong>Brian Mutua</strong><span>KCSE 2023 Alumni · Engineering Student</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p>The coding club changed my son's life. By Form 3 he had built his first mobile application. Scoremore truly develops the whole child.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">JP</div>
+          <div class="testi-info"><strong>James Patel</strong><span>Parent, Form 4</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div style="position:relative; z-index:1;">
+    <p class="section-eyebrow" style="color:var(--gold-light);">Join Our School</p>
+    <h2 class="section-title" style="color:var(--white); max-width:600px; margin:0.5rem auto 1rem;">Ready to Give Your Child the Scoremore Advantage?</h2>
+    <p class="section-desc" style="color:rgba(255,255,255,0.65); margin-left:auto; margin-right:auto;">Admissions for 2025 are now open. Limited spaces available across all grades.</p>
+    <div class="cta-actions">
+      <a href="#contact" class="btn-primary">Apply Now</a>
+      <a href="tel:+254700000000" class="btn-outline">Call Us: 0700 000 000</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--cream);">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p class="section-eyebrow">Get in Touch</p>
+        <h2 class="section-title" style="font-size:2rem;">We'd Love to Hear From You</h2>
+        <p style="color:var(--gray-text); margin-bottom:2rem;">Whether you have questions about admissions, programmes, or fees — our team is ready to help.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div><strong>Address</strong><p>Mwangi Road, Off Thika Superhighway<br>Nairobi, Kenya</p></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div><strong>Phone</strong><p>+254 700 000 000<br>+254 733 000 000</p></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div><strong>Email</strong><p>admissions@scoremoreschool.ac.ke<br>info@scoremoreschool.ac.ke</p></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div><strong>Office Hours</strong><p>Mon – Fri: 7:00 AM – 5:00 PM<br>Saturday: 8:00 AM – 1:00 PM</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Send Us a Message</h3>
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="e.g. Jane"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="e.g. Kamau"></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="jane.kamau@email.com"></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+254 7XX XXX XXX"></div>
+        <div class="form-group">
+          <label>Subject of Enquiry</label>
+          <select>
+            <option value="">Select a topic…</option>
+            <option>Admissions Enquiry</option>
+            <option>Fee Structure</option>
+            <option>Academic Programmes</option>
+            <option>School Tour</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea rows="4" placeholder="Tell us about your child and what you'd like to know…"></textarea></div>
+        <button class="form-submit" onclick="this.textContent='Message Sent ✓'; this.style.background='#1a6b3a'; setTimeout(()=>{this.textContent='Send Message'; this.style.background='';},3000);">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:0.75rem;">
+        <div class="logo-circle" style="width:36px; height:36px; font-size:14px;">SC</div>
+        <span class="nav-name">Scoremore Comprehensive School</span>
+      </div>
+      <p>Shaping confident, capable, and compassionate leaders since 2001. Motto: <span style="color:var(--gold-light); font-style:italic;">Strive. Score. Succeed.</span></p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#programmes">Programmes</a></li>
+        <li><a href="#facilities">Facilities</a></li>
+        <li><a href="#contact">Admissions</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Academics</h4>
+      <ul>
+        <li><a href="#">Pre-Primary</a></li>
+        <li><a href="#">Lower Primary</a></li>
+        <li><a href="#">Junior Secondary</a></li>
+        <li><a href="#">Senior Secondary</a></li>
+        <li><a href="#">Co-Curricular</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Information</h4>
+      <ul>
+        <li><a href="#">Fee Structure</a></li>
+        <li><a href="#">School Calendar</a></li>
+        <li><a href="#">Uniform Policy</a></li>
+        <li><a href="#">Download Forms</a></li>
+        <li><a href="#">School News</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Scoremore Comprehensive School. All rights reserved.</p>
+    <p class="footer-motto">Strive. Score. Succeed.</p>
+  </div>
+</footer>
 
 </body>
 </html>
