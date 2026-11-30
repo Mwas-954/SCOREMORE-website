@@ -169,7 +169,7 @@
     </div>
   </section>
 
-  <!-- FACILITIES -->
+  < !-- FACILITIES -- >
   <section id="facilities" class="section-facilities">
     <div class="container">
       <p class="section-eyebrow">Our Facilities</p>
