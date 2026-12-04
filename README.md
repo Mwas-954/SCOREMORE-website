@@ -16,6 +16,7 @@ A responsive website for Scoremore Comprehensive School, presenting the school's
 
 - `Index.html` - Entry page
 - `Home.html` - Main school website
+- `Logo.png` - School logo
 - `Home.css` - Shared home-page styles
 - `Style.css` - Additional site styles
 - `Index.js` - Site scripts

@@ -222,6 +222,17 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ---- LOGO / BRAND ---- */
+.brand-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.brand-logo.brand-logo-sm,
+.footer-logo .brand-logo {
+  width: 36px;
+  height: 36px;
+}
 .logo-circle {
   width: 42px;
   height: 42px;

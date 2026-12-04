@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Scoremore Comprehensive School</title>
+<link rel="icon" type="image/png" href="Logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,6 +42,16 @@
     border-bottom: 1px solid rgba(200, 150, 12, 0.25);
   }
   .nav-brand { display: flex; align-items: center; gap: 12px; }
+  .brand-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .footer-brand .brand-logo {
+    width: 36px;
+    height: 36px;
+  }
   .logo-circle {
     width: 42px; height: 42px; border-radius: 50%;
     background: var(--gold);
@@ -312,7 +323,7 @@
 <!-- NAVIGATION -->
 <nav>
   <div class="nav-brand">
-    <div class="logo-circle">SC</div>
+    <img class="brand-logo" src="Logo.png" alt="Scoremore Comprehensive School logo">
     <div class="nav-name">
       Scoremore Comprehensive School
       <span>Excellence in Education</span>
@@ -572,7 +583,7 @@
   <div class="footer-grid">
     <div class="footer-brand">
       <div style="display:flex; align-items:center; gap:10px; margin-bottom:0.75rem;">
-        <div class="logo-circle" style="width:36px; height:36px; font-size:14px;">SC</div>
+        <img class="brand-logo" src="Logo.png" alt="Scoremore Comprehensive School logo">
         <span class="nav-name">Scoremore Comprehensive School</span>
       </div>
       <p>Shaping confident, capable, and compassionate leaders since 2001. Motto: <span style="color:var(--gold-light); font-style:italic;">Strive. Score. Succeed.</span></p>

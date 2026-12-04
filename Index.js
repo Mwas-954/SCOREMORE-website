@@ -14,7 +14,7 @@
   <!-- NAVIGATION -->
   <nav id="main-nav">
     <div class="nav-brand">
-      <div class="logo-circle">SC</div>
+      <img class="brand-logo" src="Logo.png" alt="Scoremore Comprehensive School logo">
       <div class="nav-name">
         Scoremore Comprehensive School
         <span>Excellence in Education</span>
@@ -321,7 +321,7 @@
     <div class="footer-grid container">
       <div class="footer-brand">
         <div class="footer-logo">
-          <div class="logo-circle logo-sm">SC</div>
+          <img class="brand-logo brand-logo-sm" src="Logo.png" alt="Scoremore Comprehensive School logo">
           <span class="nav-name">Scoremore Comprehensive School</span>
         </div>
         <p>Shaping confident, capable, and compassionate leaders since 2001. Motto: <span class="footer-motto">Strive. Score. Succeed.</span></p>
